@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="scheduleMapper">
+  	<select id="getMonthlyList" resultType ="ScheduleVo">
+  		SELECT
+  			CAL_NO       AS cal_no, 
+        	TO_CHAR(CAL_DATE, 'YYYY-MM-DD HH24:MI') AS cal_date,
+        	CAL_REQ      AS cal_req,
+        	CAL_CONTENTS AS cal_contents
+  		FROM TB_SCHEDULE
+  		WHERE TO_CHAR(CAL_DATE, 'YYYY-MM') = #{dataQuery} AND CAL_DELETE_CHECK = 'N'
+  	</select>
+  	
+  	<select id="getDailyList" resultType ="ScheduleVo">
+  		SELECT
+  			CAL_NO, 
+  			TO_CHAR(CAL_DATE, 'YYYY-MM-DD HH24:MI') AS CAL_DATE,
+  			CAL_REQ,
+  			CAL_CONTENTS
+  		FROM TB_SCHEDULE
+  		WHERE TO_CHAR(CAL_DATE, 'YYYY-MM-DD') = #{dateQuery} 
+  	</select>
+  	
+  	<update id="fakeDeleteSchedule" parameterType="long" >
+  		UPDATE TB_SCHEDULE
+  		SET CAL_DELETE_CHECK = 'Y'
+  		WHERE CAL_NO = #{calNo}
+  	</update>
+
+  	<insert id="insertSchedule" parameterType="ScheduleVO">
+  		INSERT INTO TB_SCHEDULE(
+  			CAL_NO,
+  			CAL_DATE,
+  			CAL_REQ,
+  			CAL_CONTENTS,
+  			REG_DATE
+  		) VALUES (
+  			SEQ_CAL_NO.NEXTVAL,
+  			TO_DATE(#{calDate}, 'YYYY-MM-DD HH24:MI'),
+  			#{calReq},
+  			#{calContents},
+  			SYSDATE
+  		)
+  	</insert>
+  </mapper>

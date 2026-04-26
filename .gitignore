@@ -1,0 +1,25 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# Eclipse / STS IDE specific files
+.metadata/
+.settings/
+.project
+.classpath
+.factorypath
+bin/
+
+# Build folders (Maven / Gradle)
+target/
+build/
+.gradle/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# 모든 .properties 파일 제외
+*.properties

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="memberMapper">
+  	<insert id="insertMember" parameterType="MemberVo">
+        <selectKey keyProperty="memNumber" resultType="long" order="BEFORE">
+            SELECT SEQ_MEM_NO.NEXTVAL FROM DUAL
+        </selectKey>
+        
+        INSERT INTO MEMBER_BOARD(
+            MEM_NO,
+            EMAIL,
+            NAME,
+            SNS_ID,
+            SNS_TYPE,
+            ROLE,
+            REG_DATE	
+        ) VALUES (
+            #{memNumber},
+            #{email},
+            #{name},
+            #{snsId},
+            #{snsType},
+            #{role}, 
+            SYSDATE
+        )	
+    </insert>
+    
+    <insert id="registerNomalMember" parameterType="MemberVo">
+    	INSERT INTO MEMBER_BOARD(
+            MEM_NO,
+            EMAIL,
+            PASSWORD,
+            NAME,
+            SNS_TYPE,
+            ROLE,
+            REG_DATE	
+        ) VALUES (
+            SEQ_MEM_NO.NEXTVAL,
+            #{email},
+            #{password},
+            #{name},
+            #{snsType},
+            #{role}, 
+            SYSDATE
+        )	
+    
+    </insert>
+  	
+  	<select id="selectMemberByEmail" parameterType="string" resultType="MemberVo">
+        SELECT
+            MEM_NO AS memNumber,
+            EMAIL,
+            PASSWORD,
+            NAME,
+            SNS_ID AS snsId,
+            SNS_TYPE AS snsType,
+            ROLE
+        FROM MEMBER_BOARD
+        WHERE EMAIL = #{email}
+    </select>
+  </mapper>

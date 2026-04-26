@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+	<mapper namespace="boardMapper">
+  		<select id="board" resultType="boardVo">
+			SELECT boardNumber, 
+        		   title, 
+       			   author, 
+        	       content, 
+        		   TO_CHAR(regdate, 'YYYY-MM-DD HH24:MI:SS') AS regdate 
+        	FROM C##BOARD_USER.BOARD_TABLE
+        		where del_yn != 'y'
+        	ORDER BY regdate DESC
+		</select>
+		
+		<insert id="insertBoard" parameterType="boardVo">
+    		INSERT INTO C##BOARD_USER.BOARD_TABLE 
+    		(
+		       	boardNumber, 
+		       	title, 
+		       	author, 
+		       	content, 
+		       	regdate
+    		) VALUES 
+    			(
+		        	BOARD_SEQ.NEXTVAL,  #{title}, 
+		        	#{author}, 
+		        	#{content}, 
+		        	SYSDATE
+    			)
+		</insert>
+		
+		<select id="selectBoard" resultType="boardVo">
+			SELECT boardNumber, 
+        		   title, 
+       			   author, 
+        	       content 
+        	FROM C##BOARD_USER.BOARD_TABLE
+        	WHERE boardNumber = #{boardNumber}
+		</select>
+		
+		<update id="updateBoard" parameterType="boardVo">
+			UPDATE C##BOARD_USER.BOARD_TABLE 
+    		SET 
+        		title = #{title},
+        		author = #{author},
+        		content = #{content},
+        		regdate = SYSDATE  WHERE 
+        		boardNumber = #{boardNumber}
+		</update>
+		
+		<delete id="deleteBoard" parameterType="long">
+			delete from C##BOARD_USER.BOARD_TABLE
+				where boardNumber = #{boardNumber}
+		</delete>
+		
+		<update id="fakeDeleteBoard" parameterType="long">
+			UPDATE C##BOARD_USER.BOARD_TABLE 
+    		SET 
+        		del_yn = 'y'
+        		where boardNumber = #{boardNumber}
+		</update>
+		
+		<update id="fakeDeleteBoards" parameterType="list">
+			UPDATE C##BOARD_USER.BOARD_TABLE 
+    		SET del_yn = 'y'
+        	where boardNumber IN
+        	<foreach collection="list" item="id" open="(" separator="," close=")">
+        		#{id}
+   			</foreach>	
+		</update>
+		<!--위에 foreach는 where 조건 in (1,2,3)을 만족하기 위한  -->
+		
+	</mapper>
+	
